@@ -242,7 +242,7 @@ footer details p{margin-top:6px}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.vu{opacity:1;transform:none}
 @media(max-width:960px){.figs .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.crowd img{margin-left:-40px}.hero .grid,.prob .grid,.demo .grid,.avis .grid{grid-template-columns:minmax(0,1fr)}.picker{grid-template-columns:repeat(2,minmax(0,1fr))}.routine{grid-template-columns:minmax(0,1fr)}.journey{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.track{display:none}.pillars{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.figs .grid4{grid-template-columns:minmax(0,1fr)}.crowd img{height:190px;margin-left:-46px}.crowd img:nth-child(3){height:165px}.avis ul{grid-auto-flow:row;justify-content:start;text-align:left}.stars label{font-size:36px}.nav nav a:not(.pill){display:none}.f1{left:-12px;top:10%}.f2{right:-12px}.f3{left:-8px;bottom:-14px}.cards{grid-template-columns:minmax(0,1fr)}.flip{height:170px}.journey{grid-template-columns:minmax(0,1fr)}.avis .pics{display:none}.who span{font-size:14px}}
+@media(max-width:600px){.figs .grid4{grid-template-columns:minmax(0,1fr)}.crowd img{height:190px;margin-left:-46px}.crowd img:nth-child(3){height:165px}.avis ul{grid-auto-flow:row;justify-content:start;text-align:left}.stars label{font-size:36px}.nav nav a:not(.game-link){display:none}.f1{left:-12px;top:10%}.f2{right:-12px}.f3{left:-8px;bottom:-14px}.cards{grid-template-columns:minmax(0,1fr)}.flip{height:170px}.journey{grid-template-columns:minmax(0,1fr)}.avis .pics{display:none}.who span{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -251,7 +251,7 @@ footer details p{margin-top:6px}
 
 <header class="nav"><div class="in">
   <a href="#top" aria-label="Qipu, retour en haut"><img src="img/logo.webp" alt="Qipu" width="600" height="260"></a>
-  <nav><a href="#comment">Comment ça marche ?</a><a href="#profil">Ton profil</a><a href="#chiffres">Les chiffres</a><button type="button" class="pill" data-avis>Mon avis</button></nav>
+  <nav aria-label="Navigation principale"><a href="#comment">Comment ça marche ?</a><a href="#profil">Ton profil</a><a href="#chiffres">Les chiffres</a><a class="game-link" href="jeu.html">Le défi</a><button type="button" class="pill" data-avis>Mon avis</button></nav>
 </div></header>
 
 <main id="top">
