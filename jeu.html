@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relève le défi Qipu : 10 questions sur les cheveux texturés en 2 minutes et des cadeaux à gagner au stand Qipu.">
+  <title>Le défi capillaire | Qipu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="jeu.css">
+  <script src="jeu.js" defer></script>
+</head>
+<body>
+  <header class="header wrap">
+    <a href="index.html" aria-label="Qipu, retour à l'accueil"><img class="logo" src="img/logo.webp" alt="Qipu" width="600" height="260"></a>
+    <a class="back" href="index.html">← Retour à Qipu</a>
+  </header>
+  <main class="wrap">
+    <section id="welcome" class="welcome screen" aria-labelledby="welcome-title">
+      <div class="intro">
+        <p class="eyebrow"><span class="dot"></span> LE DÉFI QIPU</p>
+        <h1 id="welcome-title">À chaque chevelure, <span>sa réponse.</span></h1>
+        <p class="intro-copy">10 questions sur les cheveux texturés, 2 minutes et des choix de plus en plus subtils. Ton score détermine ton palier de lot !</p>
+        <p class="stand-invite"><strong>Des cadeaux à gagner !</strong> Retrouve l’équipe 6 au stand Qipu, salle <strong>R 1.24</strong>. Une partie par personne, contrôlée au stand. Lots dans la limite des stocks.</p>
+        <button class="primary" id="start" type="button">Relever le défi <span aria-hidden="true">↗</span></button>
+        <div class="details" aria-label="Règles du jeu"><span><strong>10</strong> questions</span><span><strong>2 min</strong> pour jouer</span><span><strong>+50 %</strong> de bonus maximum</span></div>
+        <div class="rules"><p><strong>Débutant :</strong> 4 questions à 100 points · <strong>Initié :</strong> 3 à 150 points · <strong>Expert :</strong> 3 à 250 points.</p><p>Réponds vite : le bonus diminue pendant les 12 premières secondes de chaque question. Le chrono continue entre les questions ; les réponses non données à temps valent 0 point.</p><details><summary>Découvrir les paliers de lots</summary><ul><li>1 900 points et plus : sérum à l’huile d’amla ou brosse de massage crânien</li><li>1 500 points et plus : serviette qui préserve les cheveux</li><li>1 150 points et plus : bracelet</li><li>750 points et plus : chouchou ou mini gel mains</li><li>Moins de 750 points : pas de lot</li></ul><p>Dans la limite des stocks : si un lot est épuisé, le palier inférieur sera proposé.</p></details></div>
+      </div>
+      <div class="hero-card" aria-label="Exemple de message">
+        <div class="card-top"><span>UN MESSAGE POUR TOI</span><span>QIPU CLUB</span></div>
+        <div class="hero-person"><img src="img/av-coucou.webp" alt="" width="240" height="240"><div><strong>Nina</strong><small>Cheveux bouclés</small></div></div>
+        <blockquote>« Mes boucles sont belles le premier jour, mais sèches ensuite. Tu me conseilles quoi ? »</blockquote>
+        <div class="hero-tags"><span>BOUCLES</span><span>ROUTINE</span><span>À TOI DE JOUER</span></div>
+      </div>
+    </section>
+
+    <section id="game" class="screen" hidden aria-labelledby="question-title">
+      <div class="game-head"><div><p class="eyebrow">LE DÉFI QIPU</p><h1 class="game-title">À toi de jouer<span>.</span></h1></div><div class="score-box"><small>TON SCORE</small><strong id="score">0 <em>pts</em></strong></div></div>
+      <div class="progress-row"><span id="round-label"></span><span id="phase-label"></span><span id="seconds" aria-label="Temps restant"></span></div>
+      <div class="timer" role="progressbar" aria-label="Temps restant pour toute la partie, en secondes" aria-valuemin="0" aria-valuemax="120" aria-valuenow="120"><div id="timer-fill"></div></div>
+      <div class="board">
+        <article class="profile-card"><p class="card-label">UN MESSAGE POUR TOI <span>● ● ●</span></p><div class="person"><img id="person-image" src="img/av-coucou.webp" alt="" width="240" height="240"><div><h2 id="person-name"></h2><p id="person-meta"></p></div></div><blockquote id="message"></blockquote><div class="tags" id="tags"></div><div id="reaction" class="reaction" hidden><p class="reaction-label">SA RÉACTION</p><p id="reaction-text"></p></div></article>
+        <div class="answers"><p class="eyebrow">TON EXPERTISE EN ACTION</p><h2 id="question-title" tabindex="-1"></h2><p class="question-help">Choisis la réponse la plus adaptée à son profil.</p><div id="options" class="options"></div><div id="feedback" class="feedback" hidden role="status" aria-live="polite"><p id="verdict" class="verdict"></p><p class="feedback-label">LE REGARD QIPU</p><p id="explanation"></p><button id="next" class="primary" type="button">Cas suivant <span aria-hidden="true">→</span></button></div></div>
+      </div>
+      <p class="disclaimer">Ce jeu est une découverte ludique, pas un diagnostic médical. En cas de douleur ou de problème persistant, consulte un professionnel de santé.</p>
+    </section>
+
+    <section id="result" class="screen result" hidden aria-labelledby="result-title">
+      <div class="result-copy"><p class="eyebrow"><span class="dot"></span> DÉFI TERMINÉ</p><h1 id="result-title" tabindex="-1">Bien joué, <span>coach !</span></h1><p class="intro-copy" id="result-message"></p><div class="result-score"><strong id="final-score"></strong><span>POINTS<br>REMPORTÉS</span></div><div class="stand-invite prize" role="status"><strong id="prize-label"></strong><p id="prize-name"></p><p>Montre ce résultat à l’équipe 6 au stand Qipu, salle <strong>R 1.24</strong>. L’équipe gère l’attribution des lots sur place, dans la limite des stocks : si ce lot est épuisé, le palier inférieur sera proposé.</p></div><div class="result-actions"><a class="secondary" href="index.html#comment">Découvrir Qipu →</a></div></div>
+      <div class="result-card"><p class="card-label">LES LOTS DU DÉFI</p><h2>À chaque score, son palier.</h2><div class="result-steps"><div><strong>1 900 points et plus</strong><p>Sérum à l’huile d’amla ou brosse de massage crânien.</p></div><div><strong>1 500 points et plus</strong><p>Serviette qui préserve les cheveux.</p></div><div><strong>1 150 points et plus</strong><p>Bracelet.</p></div><div><strong>750 points et plus</strong><p>Chouchou ou mini gel mains.</p></div></div><p class="result-note">Moins de 750 points : pas de lot, mais tu repars avec les bons réflexes. Lots dans la limite des stocks.</p></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>QIPU · POUR CHAQUE CHEVELURE</span><a href="index.html">Découvrir le projet ↗</a></footer>
+</body>
+</html>
